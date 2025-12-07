@@ -1,34 +1,63 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [display, setdisplay]=useState("");
+
+  const handleClick=(value)=>{
+    setdisplay(display+value);
+  }
+
+ const cleardisplay=()=>{
+  setdisplay("");
+ }
+ const Calculate=()=>{
+  try{
+    setdisplay(eval(display));
+  }catch{
+    setdisplay("error")
+  }
+
+ }
+
+
+
+
+
+
+ 
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+  <>
+  <div className="container">
+   
+   <div className="calc">
+        <div>
+      <h1 >Calculator</h1>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+
+    <div className='calc-conatiner '>
+      <div className="calc-item-1" >{display || 0}</div>
+      <div className="calc-item" onClick={()=>handleClick("1")}>1</div>
+      <div className="calc-item" onClick={()=>handleClick("2")}>2</div>
+      <div className="calc-item" onClick={()=>handleClick("3")}>3</div>
+      <div className="calc-item" onClick={()=>handleClick("4")}>4</div>
+      <div className="calc-item" onClick={()=>handleClick("5")}>5</div>
+      <div className="calc-item" onClick={()=>handleClick("6")}>6</div>
+      <div className="calc-item" onClick={()=>handleClick("7")}>7</div>
+      <div className="calc-item" onClick={()=>handleClick("8")}>8</div>
+      <div className="calc-item" onClick={()=>handleClick("9")}>9</div>
+      <div className="calc-item" onClick={()=>handleClick("0")}>0</div>
+      <div className="calc-item" onClick={cleardisplay}>Clear</div>
+      <div className="calc-item" onClick={Calculate}>=</div>
+      <div className="calc-item" onClick={()=>handleClick("/")}>/</div>
+      <div className="calc-item" onClick={()=>handleClick("*")}>*</div>
+      <div className="calc-item" onClick={()=>handleClick("+")}>+</div>
+      <div className="calc-item" onClick={()=>handleClick("-")}>-</div>
+    </div>
+
+   </div>
+  </div>
+  </>
   )
 }
 
